@@ -18,6 +18,7 @@ __pycache__/
 outputs/
 *.xlsx
 !sample_answers.xlsx
+implementation_plan.md
 
 # IDE & OS
 .vscode/
