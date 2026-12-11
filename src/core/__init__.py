@@ -34,6 +34,14 @@ from src.core.perspective import (
     four_point_transform,
     order_points,
 )
+from src.core.pipeline import (
+    BatchItemInput,
+    BatchResult,
+    SheetResult,
+    SheetStatus,
+    process_batch,
+    process_single_image,
+)
 from src.core.preprocessing import (
     PipelineDebugArtifacts,
     PreprocessResult,
@@ -43,10 +51,20 @@ from src.core.preprocessing import (
     resize_with_scale,
     to_grayscale,
 )
+from src.core.visualizer import (
+    DebugStep,
+    DebugStepsBundle,
+    build_debug_steps_bundle,
+    draw_graded_sheet,
+)
 
 __all__ = [
     "AnswerKeyInput",
+    "BatchItemInput",
+    "BatchResult",
     "BubbleStatus",
+    "DebugStep",
+    "DebugStepsBundle",
     "DigitColumnStatus",
     "DigitGridResult",
     "GradeResult",
@@ -56,8 +74,11 @@ __all__ = [
     "PreprocessResult",
     "QuestionEvaluation",
     "SheetMeasurements",
+    "SheetResult",
+    "SheetStatus",
     "VALID_ROTATIONS_CW",
     "binarize_bubbles",
+    "build_debug_steps_bundle",
     "compute_blur_score",
     "compute_perspective_transform",
     "correct_orientation",
@@ -66,6 +87,7 @@ __all__ = [
     "detect_and_warp_sheet",
     "detect_fiducial_corners",
     "detect_outer_frame_corners",
+    "draw_graded_sheet",
     "evaluate_question_bubbles",
     "four_point_transform",
     "grade_sheet",
@@ -73,6 +95,8 @@ __all__ = [
     "normalize_sheet_lighting",
     "order_points",
     "preprocess_image",
+    "process_batch",
+    "process_single_image",
     "read_sheet_bubbles",
     "remove_shadows_and_normalize",
     "resize_with_scale",
