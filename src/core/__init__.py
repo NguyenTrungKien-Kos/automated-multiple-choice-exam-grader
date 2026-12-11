@@ -7,6 +7,17 @@ from src.core.bubble_reader import (
     normalize_sheet_lighting,
     read_sheet_bubbles,
 )
+from src.core.grader import (
+    AnswerKeyInput,
+    BubbleStatus,
+    DigitColumnStatus,
+    DigitGridResult,
+    GradeResult,
+    QuestionEvaluation,
+    decode_digit_grid,
+    evaluate_question_bubbles,
+    grade_sheet,
+)
 from src.core.orientation import (
     VALID_ROTATIONS_CW,
     OrientationResult,
@@ -34,10 +45,16 @@ from src.core.preprocessing import (
 )
 
 __all__ = [
+    "AnswerKeyInput",
+    "BubbleStatus",
+    "DigitColumnStatus",
+    "DigitGridResult",
+    "GradeResult",
     "OrientationResult",
     "PerspectiveResult",
     "PipelineDebugArtifacts",
     "PreprocessResult",
+    "QuestionEvaluation",
     "SheetMeasurements",
     "VALID_ROTATIONS_CW",
     "binarize_bubbles",
@@ -45,10 +62,13 @@ __all__ = [
     "compute_perspective_transform",
     "correct_orientation",
     "correct_perspective_orientation",
+    "decode_digit_grid",
     "detect_and_warp_sheet",
     "detect_fiducial_corners",
     "detect_outer_frame_corners",
+    "evaluate_question_bubbles",
     "four_point_transform",
+    "grade_sheet",
     "measure_circle_fill_ratio",
     "normalize_sheet_lighting",
     "order_points",
