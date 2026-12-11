@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Outputs & temporary test files
+outputs/
+*.xlsx
+!sample_answers.xlsx
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
