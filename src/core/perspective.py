@@ -174,7 +174,7 @@ def _is_compact_square_contour(
         if not (4 <= len(approx) <= 5):
             return False, area, 0.0
         circularity = 4.0 * np.pi * area / (peri * peri)
-        if circularity > 0.86:
+        if circularity > 0.90:
             return False, area, 0.0
 
     hull = cv2.convexHull(contour)
@@ -407,7 +407,8 @@ def detect_fiducial_corners(
     # Fiducial markers sit inset inside the paper margins (~79% of total sheet area).
     fiducial_min_area_ratio = cfg.min_sheet_area_ratio * 0.70
 
-    # Prefer 2-level concentric markers when >= 4 exist; fall back to >= 1-level markers.
+    # Prefer 2-level concentric markers when >= 4 exist; allow 1-level fallback only when
+    # either >= 3 two-level markers exist (at most 1 degraded inner dot) or 0 two-level exist.
     two_level = [c for c in candidates if c.nesting_depth >= 2]
     best_quad = None
     if len(two_level) >= 4:
@@ -416,12 +417,33 @@ def detect_fiducial_corners(
             denoised_gray.shape,
             min_area_ratio=fiducial_min_area_ratio,
         )
-    if best_quad is None and len(candidates) >= 4:
-        best_quad = _select_best_quad_from_candidates(
-            candidates,
-            denoised_gray.shape,
-            min_area_ratio=fiducial_min_area_ratio,
-        )
+    if best_quad is None:
+        if len(two_level) >= 3:
+            ref_area = float(np.median([c.area for c in two_level]))
+            pool = list(two_level)
+            for c in candidates:
+                if c.nesting_depth >= 2:
+                    continue
+                if not (0.55 * ref_area <= c.area <= 1.80 * ref_area):
+                    continue
+                if any(
+                    np.hypot(c.center[0] - tc.center[0], c.center[1] - tc.center[1]) < 15.0
+                    for tc in two_level
+                ):
+                    continue
+                pool.append(c)
+            if len(pool) >= 4:
+                best_quad = _select_best_quad_from_candidates(
+                    pool,
+                    denoised_gray.shape,
+                    min_area_ratio=fiducial_min_area_ratio,
+                )
+        elif len(two_level) == 0 and len(candidates) >= 4:
+            best_quad = _select_best_quad_from_candidates(
+                candidates,
+                denoised_gray.shape,
+                min_area_ratio=fiducial_min_area_ratio,
+            )
 
     candidate_contours = [c.contour for c in candidates]
     return best_quad, binary, candidate_contours
