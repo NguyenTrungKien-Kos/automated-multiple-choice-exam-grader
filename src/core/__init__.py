@@ -1,5 +1,12 @@
 """Core computer vision and grading pipeline modules."""
 
+from src.core.orientation import (
+    VALID_ROTATIONS_CW,
+    OrientationResult,
+    correct_orientation,
+    correct_perspective_orientation,
+    rotate_image_cw,
+)
 from src.core.perspective import (
     PerspectiveResult,
     compute_perspective_transform,
@@ -20,11 +27,15 @@ from src.core.preprocessing import (
 )
 
 __all__ = [
+    "OrientationResult",
     "PerspectiveResult",
     "PipelineDebugArtifacts",
     "PreprocessResult",
+    "VALID_ROTATIONS_CW",
     "compute_blur_score",
     "compute_perspective_transform",
+    "correct_orientation",
+    "correct_perspective_orientation",
     "detect_and_warp_sheet",
     "detect_fiducial_corners",
     "detect_outer_frame_corners",
@@ -33,5 +44,6 @@ __all__ = [
     "preprocess_image",
     "remove_shadows_and_normalize",
     "resize_with_scale",
+    "rotate_image_cw",
     "to_grayscale",
 ]
