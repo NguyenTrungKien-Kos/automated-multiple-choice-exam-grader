@@ -18,6 +18,8 @@ __pycache__/
 outputs/
 *.xlsx
 !sample_answers.xlsx
+!samples/*.xlsx
+!samples/**/*.xlsx
 implementation_plan.md
 
 # IDE & OS
